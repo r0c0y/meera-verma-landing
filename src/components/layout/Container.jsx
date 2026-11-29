@@ -1,7 +1,7 @@
 import cx from '../../lib/cx.js';
 
 /**
- * Centres content at the 1296px design width with fluid side gutters
+ * Centres content at the 1296px design width (85rem includes the gutters) with fluid side gutters
  * (18px on phones, 32px from tablet up).
  * Props: `as` (element, default div), `className`, `children`.
  */

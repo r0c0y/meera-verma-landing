@@ -41,12 +41,12 @@ export default {
         h3: [fluid(17, 21), { lineHeight: '1.3' }],
         lead: [fluid(15, 21), { lineHeight: '1.65' }],
         body: [fluid(14, 17), { lineHeight: '1.6' }],
-        eyebrow: [fluid(13, 17), { lineHeight: '1.5', letterSpacing: '0.12em' }],
+        eyebrow: [fluid(13, 17), { lineHeight: '1.5' }],
         nav: ['1.0625rem', { lineHeight: '1.25' }],
         button: [fluid(16, 19), { lineHeight: '1.2' }],
       },
       maxWidth: {
-        content: '81rem' /* 1296px design width */,
+        content: '85rem' /* 1296px design content width plus 32px gutters */,
         body: '75rem' /* 1200px body width */,
       },
       spacing: {
