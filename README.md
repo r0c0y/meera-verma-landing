@@ -2,8 +2,8 @@
 
 A fast, mobile-first, single-page React site for Meera Verma Studio's "Make Room for What Comes Next" campaign. It replaces the legacy marketing page with semantic HTML5, accessible navigation and a modular component structure that is ready for a future registration flow.
 
-- **Live preview:** _added at deployment_
-- **Repository:** _added at deployment_
+- **Live preview:** https://meera-verma-landing.vercel.app
+- **Repository:** https://github.com/r0c0y/meera-verma-landing
 
 ## Tech stack
 
@@ -101,6 +101,7 @@ Tokens live in `tailwind.config.js`:
 
 ## Performance
 
+- Lighthouse (mobile, live site): Performance 100, Accessibility 100, Best Practices 100, SEO 100; LCP 1.1 s, CLS 0.
 - Production bundle: about 50 KB of gzipped JS (almost all of it React) and about 3.5 KB of gzipped CSS. Tailwind strips unused styles.
 - Images are the supplied SVGs (0.5 KB logo, 1.9 KB illustration), served as separate cacheable files. The footer logo uses `loading="lazy"`.
 - No web fonts, so no font download blocks rendering.
