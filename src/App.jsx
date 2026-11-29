@@ -1,22 +1,24 @@
-import Header from './components/Header.jsx';
-import Hero from './components/Hero.jsx';
+import Contact from './components/Contact.jsx';
 import Features from './components/Features.jsx';
 import Footer from './components/Footer.jsx';
-import Section from './components/layout/Section.jsx';
-import { contact, privacy, process, sectionIds, services } from './content/site.js';
+import Header from './components/Header.jsx';
+import Hero from './components/Hero.jsx';
+import Privacy from './components/Privacy.jsx';
+import Process from './components/Process.jsx';
+import Services from './components/Services.jsx';
 
-/** Page shell. Placeholder sections are filled in by T-02 and T-03. */
+/** The single page: header, the content sections in reading order, footer. */
 export default function App() {
   return (
     <>
       <Header />
-      <main id="main">
+      <main id="main" className="pb-section">
         <Hero />
         <Features />
-        <Section id={sectionIds.services} title={services.title} />
-        <Section id={sectionIds.process} title={process.title} />
-        <Section id={sectionIds.contact} title={contact.title} tone="dark" />
-        <Section id={sectionIds.privacy} title={privacy.title} />
+        <Services />
+        <Process />
+        <Contact />
+        <Privacy />
       </main>
       <Footer />
     </>
