@@ -42,9 +42,13 @@ export default function Header() {
       </a>
 
       <Container className="flex min-h-header items-center justify-between gap-6">
-        <a href={`#${sectionIds.home}`} className="shrink-0 rounded-md">
+        <a
+          href={`#${sectionIds.home}`}
+          aria-label={a11y.homeLink}
+          onClick={closeMenu}
+          className="shrink-0 rounded-md"
+        >
           <Logo />
-          <span className="sr-only"> {a11y.homeLink}</span>
         </a>
 
         <button
@@ -74,7 +78,7 @@ export default function Header() {
                 <a
                   href={link.href}
                   onClick={closeMenu}
-                  className="block py-3 text-nav font-semibold text-link transition-colors duration-150 hover:text-ink lg:py-2"
+                  className="flex min-h-12 items-center text-nav font-semibold text-link transition-colors duration-150 hover:text-ink lg:min-h-0 lg:py-2"
                 >
                   {link.label}
                 </a>

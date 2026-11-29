@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from '../src/App.jsx';
 import { approvedCopy, approvedMailto, normalise } from './approved-copy.js';
@@ -80,5 +80,62 @@ describe('App (whole page)', () => {
     expect(page.querySelectorAll('#process ol > li')).toHaveLength(3);
     expect(page.querySelectorAll('#approach ul > li')).toHaveLength(3);
     expect(page.querySelectorAll('#services ul > li')).toHaveLength(3);
+  });
+});
+
+/** Spec text with only the first letter capitalised (see specs/brief.md Decisions). */
+const sentence = (text) => text[0].toUpperCase() + text.slice(1);
+
+describe('App (exact copy, case-sensitive)', () => {
+  const headingsIn = (id) => [...page.querySelectorAll(`#${id} h3`)].map((h) => h.textContent);
+  const textsIn = (id) => [...page.querySelectorAll(`#${id} li p`)].map((p) => p.textContent);
+
+  it('titles the benefit cards "NN / Name" exactly', () => {
+    expect(headingsIn('approach')).toEqual(['01 / Clarity', '02 / Structure', '03 / Momentum']);
+  });
+
+  it('renders the services exactly as approved', () => {
+    expect(headingsIn('services')).toEqual([
+      'Planning workshops',
+      'Process reviews',
+      'Growth roadmaps',
+    ]);
+    expect(textsIn('services')).toEqual(
+      [
+        'turn business questions into actionable priorities.',
+        'identify bottlenecks and simplify everyday handoffs.',
+        'align next steps, ownership and checkpoints.',
+      ].map(sentence),
+    );
+  });
+
+  it('renders the process steps exactly as approved', () => {
+    expect(headingsIn('process')).toEqual(['Discover', 'Design', 'Deliver']);
+    expect(textsIn('process')).toEqual(
+      [
+        'understand current context and priorities.',
+        'agree a focused plan and practical timeline.',
+        'support execution, review and refinement.',
+      ].map(sentence),
+    );
+  });
+
+  it('hides the visual step badges from assistive tech (the list already numbers them)', () => {
+    const badges = page.querySelectorAll('#process li > span');
+    expect(badges).toHaveLength(3);
+    for (const badge of badges) expect(badge.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('gives the footer exactly the approved links and copyright', () => {
+    const footer = within(page.querySelector('footer'));
+    expect(footer.getByText('© 2026 Meera Verma Studio. All rights reserved.')).toBeTruthy();
+    expect(footer.getByRole('link', { name: 'Privacy' }).getAttribute('href')).toBe('#privacy');
+    expect(footer.getByRole('link', { name: 'Contact' }).getAttribute('href')).toBe('#contact');
+  });
+
+  it('names the logo link clearly and keeps the logo alt text', () => {
+    const home = screen.getByRole('link', { name: 'Meera Verma Studio home' });
+    expect(home.getAttribute('href')).toBe('#home');
+    expect(home.querySelector('img').getAttribute('alt')).toBe('Meera Verma Studio');
   });
 });

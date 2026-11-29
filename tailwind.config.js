@@ -54,7 +54,7 @@ export default {
         header: fluid(75, 96),
         'hero-top': fluid(22, 60),
         'hero-pad': fluid(20, 46),
-        section: fluid(40, 64),
+        section: fluid(33, 48),
         'card-pad': fluid(14, 26),
         'btn-x': fluid(18, 27),
         btn: fluid(49, 61),

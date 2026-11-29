@@ -109,7 +109,7 @@ export const a11y = {
   skipLink: 'Skip to content',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
-  homeLink: 'home',
+  homeLink: 'Meera Verma Studio home',
   primaryNav: 'Primary',
   footerNav: 'Footer',
 };

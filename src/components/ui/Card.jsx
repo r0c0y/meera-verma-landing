@@ -13,7 +13,10 @@ export default function Card({ title, text, surface = 'white', badge }) {
   return (
     <li className={cx('rounded-card border p-card-pad', SURFACES[surface])}>
       {badge && (
-        <span className="mb-4 grid size-11 place-items-center rounded-full bg-lime text-h3 font-extrabold text-ink">
+        <span
+          aria-hidden="true"
+          className="mb-4 grid size-11 place-items-center rounded-full bg-lime text-h3 font-extrabold text-ink"
+        >
           {badge}
         </span>
       )}

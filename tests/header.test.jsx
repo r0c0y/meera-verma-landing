@@ -65,6 +65,13 @@ describe('Header', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('closes when the logo home link is chosen', async () => {
+    const { user, button } = setup();
+    await user.click(button);
+    await user.click(screen.getByRole('link', { name: 'Meera Verma Studio home' }));
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('starts with a skip link to the main content', () => {
     setup();
     const skip = screen.getByRole('link', { name: 'Skip to content' });
